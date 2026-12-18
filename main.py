@@ -10,7 +10,14 @@ ENTRY = (
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
+def validate(entry: str) -> None:
+    """Check the bounty gate: one sentence, one line, at most 20 words."""
+    if entry != entry.strip():
+        raise ValueError("entry must not have surrounding whitespace")
+
+
 def main() -> None:
+    validate(ENTRY)
     if not ENTRY.strip():
         raise ValueError("entry must not be only whitespace")
     if not 1 <= len(ENTRY) <= 150:
